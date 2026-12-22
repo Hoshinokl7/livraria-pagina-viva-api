@@ -1,7 +1,7 @@
 # Livraria Página Viva — API REST
 
 Atividade Final de **Desenvolvimento WEB** — UEPB, Campus V — Tecnologia em Análise e Desenvolvimento de Sistemas.
-Professor: Prof. Dr. Gabriel de Sá.
+Professor: Prof. Dr. Gabriel
 
 ## Tema
 
@@ -14,7 +14,6 @@ Campos específicos do tema (além de `id`, `nome` e `preco`):
 
 ## Integrantes
 
-> Substituir pelos nomes completos do grupo (e cadastrar os mesmos em `data/usuarios.json`).
 
  Graziele da Silva Nunes 
  
