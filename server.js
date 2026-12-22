@@ -3,10 +3,8 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 
-// ============================================================
-// CONFIGURAÇÃO
-// ============================================================
-const NOME_PROJETO = 'Livraria Página Viva'; // nome do projeto/grupo (aparece no log)
+
+const NOME_PROJETO = 'Livraria Página Viva';
 const PORT = process.env.PORT || 3000;
 
 const LIVROS_FILE = path.join(__dirname, 'data', 'livros.json');
@@ -14,9 +12,7 @@ const USUARIOS_FILE = path.join(__dirname, 'data', 'usuarios.json');
 
 const app = express();
 
-// ============================================================
-// FUNÇÕES AUXILIARES (leitura/escrita dos JSONs)
-// ============================================================
+
 function lerJSON(arquivo) {
   return JSON.parse(fs.readFileSync(arquivo, 'utf-8'));
 }
@@ -33,9 +29,7 @@ function textoPreenchido(valor) {
   return typeof valor === 'string' && valor.trim() !== '';
 }
 
-// ============================================================
-// MIDDLEWARES GLOBAIS: cors, json e log
-// ============================================================
+
 app.use(cors());
 app.use(express.json());
 
@@ -47,14 +41,10 @@ app.use((req, res, next) => {
   next();
 });
 
-// Front-end estático (pasta public/) servido na raiz: http://localhost:3000
+
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ============================================================
-// MIDDLEWARES ESPECÍFICOS
-// ============================================================
 
-// Checa se o arquivo JSON existe no disco (500 se não existir)
 function verificarArquivo(arquivo) {
   return (req, res, next) => {
     if (!fs.existsSync(arquivo)) {
@@ -66,7 +56,7 @@ function verificarArquivo(arquivo) {
   };
 }
 
-// Bloqueia IDs não numéricos (400)
+
 function validarId(req, res, next) {
   if (!/^\d+$/.test(req.params.id)) {
     return res.status(400).json({ erro: 'O ID deve ser numérico.' });
@@ -74,7 +64,7 @@ function validarId(req, res, next) {
   next();
 }
 
-// Validação padrão do item: nome preenchido e preço > 0 (400)
+
 function validarLivro(req, res, next) {
   const { nome, preco } = req.body || {};
   if (!textoPreenchido(nome)) {
@@ -88,9 +78,7 @@ function validarLivro(req, res, next) {
   next();
 }
 
-// Regra de negócio EXCLUSIVA do tema (livraria):
-// o autor deve ser informado e o ano de publicação deve ser um inteiro
-// entre 1450 (invenção da imprensa de Gutenberg) e o ano atual.
+
 function validarAnoPublicacao(req, res, next) {
   const { autor, anoPublicacao } = req.body || {};
   const anoAtual = new Date().getFullYear();
@@ -106,7 +94,6 @@ function validarAnoPublicacao(req, res, next) {
   next();
 }
 
-// Cadastro de usuário: campos obrigatórios e "@" no e-mail (400)
 function validarUsuario(req, res, next) {
   const { nome, email, senha } = req.body || {};
   if (!textoPreenchido(nome) || !textoPreenchido(email) || !textoPreenchido(senha)) {
@@ -118,7 +105,7 @@ function validarUsuario(req, res, next) {
   next();
 }
 
-// Login: exige email e senha (400)
+
 function validarLogin(req, res, next) {
   const { email, senha } = req.body || {};
   if (!textoPreenchido(email) || !textoPreenchido(senha)) {
@@ -127,23 +114,18 @@ function validarLogin(req, res, next) {
   next();
 }
 
-// ============================================================
-// ROTAS: /livros
-// ============================================================
-
-// 2) Listagem
 app.get('/livros', verificarArquivo(LIVROS_FILE), (req, res) => {
   res.status(200).json(lerJSON(LIVROS_FILE));
 });
 
-// 3) Busca por ID
+
 app.get('/livros/:id', validarId, verificarArquivo(LIVROS_FILE), (req, res) => {
   const livro = lerJSON(LIVROS_FILE).find((l) => l.id === Number(req.params.id));
   if (!livro) return res.status(404).json({ erro: 'Livro não encontrado.' });
   res.status(200).json(livro);
 });
 
-// 4) Cadastro
+
 app.post(
   '/livros',
   verificarArquivo(LIVROS_FILE),
@@ -165,7 +147,7 @@ app.post(
   }
 );
 
-// 5) Edição
+
 app.put(
   '/livros/:id',
   validarId,
@@ -190,7 +172,7 @@ app.put(
   }
 );
 
-// 6) Exclusão
+
 app.delete('/livros/:id', validarId, verificarArquivo(LIVROS_FILE), (req, res) => {
   const livros = lerJSON(LIVROS_FILE);
   const indice = livros.findIndex((l) => l.id === Number(req.params.id));
@@ -201,11 +183,6 @@ app.delete('/livros/:id', validarId, verificarArquivo(LIVROS_FILE), (req, res) =
   res.status(204).send();
 });
 
-// ============================================================
-// ROTAS: /usuarios e /login
-// ============================================================
-
-// 7) Cadastro de usuários
 app.post('/usuarios', validarUsuario, verificarArquivo(USUARIOS_FILE), (req, res) => {
   const usuarios = lerJSON(USUARIOS_FILE);
   const { nome, email, senha } = req.body;
@@ -221,7 +198,6 @@ app.post('/usuarios', validarUsuario, verificarArquivo(USUARIOS_FILE), (req, res
   res.status(201).json(semSenha);
 });
 
-// 8) Login
 app.post('/login', validarLogin, verificarArquivo(USUARIOS_FILE), (req, res) => {
   const { email, senha } = req.body;
   const usuario = lerJSON(USUARIOS_FILE).find(
@@ -233,9 +209,7 @@ app.post('/login', validarLogin, verificarArquivo(USUARIOS_FILE), (req, res) => 
   res.status(200).json({ mensagem: 'Login realizado com sucesso.', usuario: semSenha });
 });
 
-// ============================================================
-// TRATAMENTO DE ERROS (JSON malformado, rota inexistente)
-// ============================================================
+
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
