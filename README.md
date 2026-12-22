@@ -17,10 +17,15 @@ Campos específicos do tema (além de `id`, `nome` e `preco`):
 > Substituir pelos nomes completos do grupo (e cadastrar os mesmos em `data/usuarios.json`).
 
  Graziele da Silva Nunes 
+ 
  Carlos Eduardo Santos Nascimento
+ 
  Pâmella Evínllyn De Matos Cabral 
+ 
  Kleber Henrique Hoshino Aires 
+ 
  Jamily Benício da Silva
+ 
 Matheus Nascimento da Cruz 
 
 ## Como rodar
