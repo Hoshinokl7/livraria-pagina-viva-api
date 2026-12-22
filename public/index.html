@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livraria Página Viva</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Livraria Página Viva</h1>
+    <p id="saudacao">Visitante</p>
+  </header>
+
+  <main>
+    <section class="card" id="sec-livros">
+      <h2>Livros</h2>
+
+      <form id="form-busca" class="linha">
+        <input type="text" id="busca-id" placeholder="Buscar por ID (ex.: 1)">
+        <button type="submit">Buscar</button>
+        <button type="button" id="btn-todos" class="sec">Listar todos</button>
+      </form>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Preço</th><th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p id="msg-livros" class="msg"></p>
+    </section>
+
+    <section class="card" id="sec-form">
+      <h2 id="titulo-form">Novo livro</h2>
+      <form id="form-livro">
+        <input type="hidden" id="livro-id">
+        <label>Título <input type="text" id="nome"></label>
+        <label>Autor <input type="text" id="autor"></label>
+        <label>Ano de publicação <input type="text" id="ano" inputmode="numeric"></label>
+        <label>Preço (R$) <input type="text" id="preco" inputmode="decimal"></label>
+        <div class="linha">
+          <button type="submit" id="btn-salvar">Cadastrar</button>
+          <button type="button" id="btn-cancelar" class="sec" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <p id="msg-form" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Login</h2>
+      <form id="form-login">
+        <label>E-mail <input type="text" id="login-email"></label>
+        <label>Senha <input type="password" id="login-senha"></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p id="msg-login" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Criar conta</h2>
+      <form id="form-usuario">
+        <label>Nome <input type="text" id="user-nome"></label>
+        <label>E-mail <input type="text" id="user-email"></label>
+        <label>Senha <input type="password" id="user-senha"></label>
+        <button type="submit">Cadastrar</button>
+      </form>
+      <p id="msg-usuario" class="msg"></p>
+    </section>
+  </main>
+
+  <footer>UEPB — Desenvolvimento WEB — Atividade Final</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "livraria-pagina-viva-api",
+  "version": "1.0.0",
+  "description": "API REST da Livraria Página Viva - Atividade Final de Desenvolvimento WEB (UEPB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

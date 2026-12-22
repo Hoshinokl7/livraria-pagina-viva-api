@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "nome": "Dom Casmurro",
+    "preco": 39.9,
+    "autor": "Machado de Assis",
+    "anoPublicacao": 1899
+  },
+  {
+    "id": 2,
+    "nome": "Vidas Secas",
+    "preco": 44.5,
+    "autor": "Graciliano Ramos",
+    "anoPublicacao": 1938
+  },
+  {
+    "id": 3,
+    "nome": "O Cortiço",
+    "preco": 34.9,
+    "autor": "Aluísio Azevedo",
+    "anoPublicacao": 1890
+  },
+  {
+    "id": 4,
+    "nome": "One piece 1202 - Quero Viver",
+    "preco": 52.4,
+    "autor": "Echiro oda",
+    "anoPublicacao": 2026
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nome": "Carlos Eduardo Santos Nascimento",
+    "email": "nascimento.carlos@aluno.uepb.edu.br",
+    "senha": "2025206510064"
+  },
+  {
+    "id": 2,
+    "nome": "Graziele da Silva Nunes",
+    "email": "Silva.nunes@aluno.uepb.edu.br",
+    "senha": "2025206510009"
+  },
+  {
+    "id": 3,
+    "nome": "Pâmella Evínllyn De Matos Cabral",
+    "email": "cabral.p@aluno.uepb.edu.br",
+    "senha": "2025206510039"
+  },
+  {
+    "id": 4,
+    "nome": "Kleber Henrique Hoshino Aires",
+    "email": "kleber.hoshino@aluno.uepb.edu.br",
+    "senha": "2025206510103"
+  },
+  {
+    "id": 5,
+    "nome": "Jamily Benício da Silva",
+    "email": "jamily.b@aluno.uepb.edu.br",
+    "senha": "2025206510033"
+  },
+  {
+    "id": 6,
+    "nome": "Matheus Nascimento da Cruz",
+    "email": "matheus.cruz@aluno.uepb.edu.br",
+    "senha": "2025206510023"
+  }
+]
